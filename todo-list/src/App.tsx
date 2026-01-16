@@ -9,7 +9,7 @@ function App() {
       <Routes>
         <Route path='/' element={<TodoListPage />} />
 
-        <Route path='/:title' element={<TaskPage />} />
+        <Route path='/:id' element={<TaskPage />} />
       </Routes>
     </BrowserRouter>
   )

@@ -3,13 +3,14 @@ import type { ITask } from "../../../../../interface"
 
 interface ITaskCardProps {
   task: ITask
+  index: number
 }
 
-const TaskCard = ({ task }: ITaskCardProps) => {
+const TaskCard = ({ task, index }: ITaskCardProps) => {
   const navigate = useNavigate()
 
   return (
-    <div className='card' onClick={() => navigate(`/${task.title}`)}>
+    <div className='card' onClick={() => navigate(`/${index}`)}>
       <h4>
         <b>Title : </b>
         <b>{task.title}</b>

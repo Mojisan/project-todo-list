@@ -29,8 +29,8 @@ const DisplayTodoList = () => {
       <h5>Todo-List</h5>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {tasks?.map((task) => (
-          <TaskCard task={task} />
+        {tasks?.map((task, index) => (
+          <TaskCard task={task} index={index} />
         ))}
       </div>
     </div>
