@@ -6,12 +6,27 @@ interface IEditTaskFormProps {
   index: number
 }
 
+interface OptionType {
+  value: string
+  label: string
+}
+
 const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
   const [editTask, setEditTask] = useState<ITask>({
     title: task.title,
     content: task.content,
+    status: task.status,
   })
   const [errorMessage, setErrorMessage] = useState<string>("")
+  const [statuses] = useState<string[]>(() => {
+    const statuses = localStorage.getItem("status")
+    
+    return statuses ? JSON.parse(statuses) : []
+  })
+  const [status, setStatus] = useState<string>(statuses[0])
+  const statusOptions: OptionType[] = statuses.map((status) => {
+    return { value: status, label: status }
+  })
 
   const updateTask = (task: ITask, index: number) => {
     const taskString = localStorage.getItem("todo-list")
@@ -45,11 +60,16 @@ const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
     e.preventDefault()
 
     try {
-      validateForm(editTask)
+      const newTask: ITask = {
+        ...editTask,
+        status: status,
+      }
 
-      updateTask(editTask, index)
+      validateForm(newTask)
 
-      setEditTask({ title: "", content: "" })
+      updateTask(newTask, index)
+
+      setEditTask({ title: "", content: "", status: "" })
 
       window.location.reload()
     } catch (error) {
@@ -57,6 +77,10 @@ const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
 
       throw Error
     }
+  }
+
+  const handleChangeSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setStatus(event.target.value)
   }
 
   return (
@@ -87,6 +111,17 @@ const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
             value={editTask.content}
             onChange={handleChangeForm}
           />
+        </label>
+
+        <label>
+          Status:
+          <select value={status} onChange={handleChangeSelect}>
+            {statusOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </label>
 
         {errorMessage && <span style={{ color: "red" }}>{errorMessage}</span>}

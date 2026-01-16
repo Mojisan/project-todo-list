@@ -27,6 +27,7 @@ const TaskCard = ({ task, index }: ITaskCardProps) => {
           <b>{task.title}</b>
         </h4>
         <p>Content : {task.content}</p>
+        <p>Status : {task.status}</p>
       </div>
       <button onClick={() => DeleteTask(index)}>Delete</button>
     </div>

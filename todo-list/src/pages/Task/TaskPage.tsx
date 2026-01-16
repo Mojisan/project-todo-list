@@ -37,6 +37,7 @@ const TaskPage = () => {
         <b>{task.title}</b>
       </h4>
       <p>Content : {task.content}</p>
+      <p>Status : {task.status}</p>
 
       <button onClick={() => setOpenEditForm(!openEditForm)}>Edit</button>
       <button onClick={() => DeleteTask(taskId)}>Delete</button>
