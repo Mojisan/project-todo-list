@@ -1,9 +1,10 @@
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import type { ITask } from "../../interface"
 import { useState } from "react"
 import EditTaskForm from "./components/EditTaskForm/EditTaskForm"
 
 const TaskPage = () => {
+  const navigate = useNavigate()
   const { id } = useParams()
   const taskId = Number(id)
 
@@ -11,6 +12,15 @@ const TaskPage = () => {
   const todoList: ITask[] = taskString ? JSON.parse(taskString) : []
   const [task] = useState<ITask | null>(todoList.at(taskId) ?? null)
   const [openEditForm, setOpenEditForm] = useState<boolean>(false)
+
+  const DeleteTask = (id: number) => {
+    const taskString = localStorage.getItem("todo-list")
+    const todoList: ITask[] = taskString ? JSON.parse(taskString) : []
+    const deletedList = todoList.filter((_, index) => index != id)
+
+    localStorage.setItem("todo-list", JSON.stringify(deletedList))
+    navigate("/")
+  }
 
   if (!task) {
     return (
@@ -29,6 +39,7 @@ const TaskPage = () => {
       <p>Content : {task.content}</p>
 
       <button onClick={() => setOpenEditForm(!openEditForm)}>Edit</button>
+      <button onClick={() => DeleteTask(taskId)}>Delete</button>
 
       {openEditForm && <EditTaskForm task={task} index={taskId} />}
     </div>
