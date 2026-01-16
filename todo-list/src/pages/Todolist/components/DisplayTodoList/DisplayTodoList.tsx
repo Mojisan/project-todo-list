@@ -7,12 +7,17 @@ const DisplayTodoList = () => {
     const taskString = localStorage.getItem("todo-list")
     return taskString ? JSON.parse(taskString) : []
   })
+  const [searchKey, setSearchKey] = useState<string>("")
+  const filterTasks = tasks.filter((task) =>
+    task.title.toLocaleLowerCase().includes(searchKey)
+  )
 
   useEffect(() => {
     const fetchTasks = async () => {
       try {
         const taskString = await localStorage.getItem("todo-list")
         const todoList: ITask[] = taskString ? JSON.parse(taskString) : []
+
         setTasks(todoList)
       } catch (error) {
         console.error("Error fetching data:", error)
@@ -22,14 +27,20 @@ const DisplayTodoList = () => {
     fetchTasks()
   }, [])
 
-  console.log(tasks)
+  const handleChangeForm = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setSearchKey(e.target.value.toLocaleLowerCase())
+  }
 
   return (
     <div>
       <h5>Todo-List</h5>
 
+      <input type='text' name='Search' onChange={handleChangeForm} />
+
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {tasks?.map((task, index) => (
+        {filterTasks?.map((task, index) => (
           <TaskCard task={task} index={index} />
         ))}
       </div>
