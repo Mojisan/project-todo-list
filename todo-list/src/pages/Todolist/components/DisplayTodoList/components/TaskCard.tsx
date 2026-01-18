@@ -19,17 +19,27 @@ const TaskCard = ({ task, index }: ITaskCardProps) => {
     window.location.reload()
   }
 
+  const transformedTags = task.tags.join(",") || ""
+
   return (
     <div className='card'>
       <div onClick={() => navigate(`/${index}`)}>
         <h4>
           <b>Title : </b>
+
           <b>{task.title}</b>
         </h4>
+
         <p>Content : {task.content}</p>
+
         <p>Status : {task.status}</p>
+
+        <p>Tags : {transformedTags}</p>
       </div>
+
       <button onClick={() => DeleteTask(index)}>Delete</button>
+
+      <hr/>
     </div>
   )
 }

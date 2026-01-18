@@ -30,16 +30,24 @@ const TaskPage = () => {
     )
   }
 
+  const transformedTags = task.tags.join(",") || ""
+
   return (
     <div className='card'>
       <h4>
         <b>Title : </b>
+
         <b>{task.title}</b>
       </h4>
+
       <p>Content : {task.content}</p>
+
       <p>Status : {task.status}</p>
 
+      <p>Tags : {transformedTags}</p>
+
       <button onClick={() => setOpenEditForm(!openEditForm)}>Edit</button>
+
       <button onClick={() => DeleteTask(taskId)}>Delete</button>
 
       {openEditForm && <EditTaskForm task={task} index={taskId} />}

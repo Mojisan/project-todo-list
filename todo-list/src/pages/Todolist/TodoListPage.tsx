@@ -8,9 +8,15 @@ const TodoListPage = () => {
     <div>
       <AddStatusForm />
 
+      <hr />
+
       <AddTagForm />
 
+      <hr />
+
       <AddTaskForm />
+
+      <hr />
 
       <DisplayTodoList />
     </div>

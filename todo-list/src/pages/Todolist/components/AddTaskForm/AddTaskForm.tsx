@@ -6,8 +6,11 @@ const AddTaskForm = () => {
     title: "",
     content: "",
     status: "",
+    tags: [],
   })
   const [errorMessage, setErrorMessage] = useState<string>("")
+
+  //status
   const [statuses] = useState<string[]>(() => {
     const statuses = localStorage.getItem("status")
 
@@ -16,6 +19,17 @@ const AddTaskForm = () => {
   const [status, setStatus] = useState<string>(statuses[0])
   const statusOptions: OptionType[] = statuses.map((status) => {
     return { value: status, label: status }
+  })
+
+  //tag
+  const [allTags] = useState<string[]>(() => {
+    const tags = localStorage.getItem("tags")
+
+    return tags ? JSON.parse(tags) : []
+  })
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
+  const tagsOptions: OptionType[] = allTags.map((tag) => {
+    return { value: tag, label: tag }
   })
 
   const AddTaskToTodoList = (task: ITask) => {
@@ -28,7 +42,7 @@ const AddTaskForm = () => {
   }
 
   const handleChangeForm = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target
 
@@ -52,13 +66,14 @@ const AddTaskForm = () => {
       const newTask: ITask = {
         ...task,
         status: status,
+        tags: selectedTags,
       }
 
       validateForm(newTask)
 
       AddTaskToTodoList(newTask)
 
-      setTask({ title: "", content: "", status: statuses[0] })
+      setTask({ title: "", content: "", status: statuses[0], tags: [] })
 
       window.location.reload()
     } catch (error) {
@@ -68,8 +83,16 @@ const AddTaskForm = () => {
     }
   }
 
-  const handleChangeSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleSelectStatus = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setStatus(event.target.value)
+  }
+
+  const handleSelectTags = (currentTag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(currentTag)
+        ? prev.filter((tag) => tag !== currentTag)
+        : [...prev, currentTag],
+    )
   }
 
   return (
@@ -105,7 +128,7 @@ const AddTaskForm = () => {
 
           <label>
             Status:
-            <select value={status} onChange={handleChangeSelect}>
+            <select value={status} onChange={handleSelectStatus}>
               {statusOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -113,6 +136,21 @@ const AddTaskForm = () => {
               ))}
             </select>
           </label>
+
+          <label>Tags:</label>
+          <div>
+            {tagsOptions.map((option) => (
+              <label key={option.value} style={{ display: "block" }}>
+                <input
+                  type='checkbox'
+                  value={option.value}
+                  checked={selectedTags.includes(option.value)}
+                  onChange={() => handleSelectTags(option.value)}
+                />
+                {option.label}
+              </label>
+            ))}
+          </div>
 
           {errorMessage && <span style={{ color: "red" }}>{errorMessage}</span>}
 
