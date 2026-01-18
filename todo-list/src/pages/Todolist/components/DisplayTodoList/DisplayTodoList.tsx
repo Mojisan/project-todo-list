@@ -8,20 +8,42 @@ const DisplayTodoList = () => {
     return taskString ? JSON.parse(taskString) : []
   })
   const [searchKey, setSearchKey] = useState<string>("")
+
+  //status
+  const [status, setStatus] = useState<string>("")
   const [statuses] = useState<string[]>(() => {
     const statuses = localStorage.getItem("status")
 
     return statuses ? JSON.parse(statuses) : []
   })
-  const [status, setStatus] = useState<string>("")
-  const statusOptions: OptionType[] = statuses.map((status) => {
-    return { value: status, label: status }
+  const statusOptions: OptionType[] = [
+    { value: "", label: "All" },
+
+    ...statuses.map((status) => {
+      return { value: status, label: status }
+    }),
+  ]
+
+  //tag
+  const [tag, setTag] = useState<string>("")
+  const [allTags] = useState<string[]>(() => {
+    const tags = localStorage.getItem("tags")
+
+    return tags ? JSON.parse(tags) : []
   })
-  statusOptions.push({ value: "", label: "" })
+  const tagOptions: OptionType[] = [
+    { value: "", label: "All" },
+
+    ...allTags.map((tag) => {
+      return { value: tag, label: tag }
+    }),
+  ]
+
   const filterTasks = tasks.filter(
     (task) =>
       task.title.toLowerCase().includes(searchKey) &&
-      (status === "" || task.status === status),
+      (status === "" || task.status === status) &&
+      (tag === "" || task.tags.includes(tag)),
   )
 
   useEffect(() => {
@@ -45,8 +67,11 @@ const DisplayTodoList = () => {
     setSearchKey(e.target.value.toLocaleLowerCase())
   }
 
-  const handleChangeSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleSelectStatus = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setStatus(event.target.value)
+  }
+  const handleSelectTag = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setTag(event.target.value)
   }
 
   return (
@@ -58,8 +83,19 @@ const DisplayTodoList = () => {
 
         <label>
           Filter by status :
-          <select value={status} onChange={handleChangeSelect}>
+          <select value={status} onChange={handleSelectStatus}>
             {statusOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          Filter by tag :
+          <select value={tag} onChange={handleSelectTag}>
+            {tagOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>
