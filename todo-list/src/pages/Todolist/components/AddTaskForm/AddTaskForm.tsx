@@ -1,10 +1,5 @@
 import { useState, type FormEvent } from "react"
-import type { ITask } from "../../../../interface"
-
-interface OptionType {
-  value: string
-  label: string
-}
+import type { ITask, OptionType } from "../../../../interface"
 
 const AddTaskForm = () => {
   const [task, setTask] = useState<ITask>({

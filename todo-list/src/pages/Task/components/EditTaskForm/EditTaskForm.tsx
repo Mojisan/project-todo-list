@@ -1,14 +1,9 @@
 import { useState, type FormEvent } from "react"
-import type { ITask } from "../../../../interface"
+import type { ITask, OptionType } from "../../../../interface"
 
 interface IEditTaskFormProps {
   task: ITask
   index: number
-}
-
-interface OptionType {
-  value: string
-  label: string
 }
 
 const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
@@ -20,7 +15,7 @@ const EditTaskForm = ({ task, index }: IEditTaskFormProps) => {
   const [errorMessage, setErrorMessage] = useState<string>("")
   const [statuses] = useState<string[]>(() => {
     const statuses = localStorage.getItem("status")
-    
+
     return statuses ? JSON.parse(statuses) : []
   })
   const [status, setStatus] = useState<string>(statuses[0])
